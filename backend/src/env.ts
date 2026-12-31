@@ -6,9 +6,9 @@
  * and ENVIRONMENT are plain vars in frontend/wrangler.jsonc.
  */
 export interface Env {
-  /** Postmark server token. */
+  /** Resend API key. */
   EMAILER_API_KEY: string
-  /** Verified Postmark sender address. */
+  /** Verified Resend sender address. */
   SENDER_EMAIL: string
   /** Where contact form submissions are delivered. */
   RECEIVER_EMAIL: string

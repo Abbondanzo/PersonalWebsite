@@ -3,7 +3,7 @@
 The contact form handler for [abbondanzo.com](https://abbondanzo.com). It verifies a
 [Turnstile](https://developers.cloudflare.com/turnstile/) token, renders the
 submission into an HTML email, and hands it to
-[Postmark](https://postmarkapp.com/developer).
+[Resend](https://resend.com/docs).
 
 This package does not deploy on its own. `handleMail` is imported by the site Worker
 in [frontend/worker](../frontend/worker), which serves `POST /mail` on the live site.
@@ -13,7 +13,7 @@ It uses only web-standard APIs (`fetch`, `Response`, `URLSearchParams`,
 be imported from either a Worker or a Nuxt build without dragging in globals that
 only exist in one of them.
 
-No runtime dependencies. Postmark and Turnstile are both plain `fetch` calls.
+No runtime dependencies. Resend and Turnstile are both plain `fetch` calls.
 
 ## Configuration
 
@@ -21,8 +21,8 @@ Secrets (`wrangler secret put <NAME>`):
 
 | Name | Description |
 | --- | --- |
-| `EMAILER_API_KEY` | Postmark server token |
-| `SENDER_EMAIL` | Verified Postmark sender |
+| `EMAILER_API_KEY` | Resend API key |
+| `SENDER_EMAIL` | Verified Resend sender |
 | `RECEIVER_EMAIL` | Where submissions are delivered |
 | `TURNSTILE_SECRET_KEY` | Pairs with the site key baked into the frontend |
 
@@ -38,8 +38,9 @@ Run the site Worker, which serves the site and this handler together:
 cd frontend && npx wrangler dev
 ```
 
-Create `frontend/.dev.vars` with the four secrets. Use Postmark's
-`POSTMARK_API_TEST` token to accept messages without delivering them, and Turnstile's
+Create `frontend/.dev.vars` with the four secrets. Use Resend's test
+addresses (`delivered@resend.dev` for `RECEIVER_EMAIL` and `onboarding@resend.dev`
+for `SENDER_EMAIL`) to test without sending to a real inbox, and Turnstile's
 always-passes test secret `1x0000000000000000000000000000000AA`. Note that
 `wrangler dev` does **not** hot-reload `.dev.vars`, so restart it after editing.
 

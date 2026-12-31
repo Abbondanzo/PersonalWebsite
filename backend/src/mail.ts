@@ -1,6 +1,6 @@
 import type { Env } from './env'
 import { parseList, text } from './http'
-import { sendEmail } from './postmark'
+import { sendEmail } from './resend'
 import { renderEmailHtml, type EmailData } from './template'
 import { verifyTurnstile } from './turnstile'
 
@@ -32,7 +32,7 @@ const readField = (
 
 /**
  * Handles a contact form submission: validate, verify the Turnstile token,
- * render the email, hand it to Postmark.
+ * render the email, hand it to Resend.
  *
  * Kept free of any routing framework so the site Worker can call it directly
  * once the two are merged. Responses are plain text, which is how the contact
